@@ -53,6 +53,21 @@ button{font:700 1rem system-ui,sans-serif;border:0;border-radius:99px;cursor:poi
 #snd{background:var(--panel);color:var(--fg);padding:6px 12px}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 </style>
+<style>
+#splash{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0b0a26;color:#f5f3ff;transition:opacity .5s;cursor:pointer}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:min(52vw,200px);animation:pop .9s cubic-bezier(.2,1.5,.4,1) both}
+#splash b{font:800 2.4rem system-ui,sans-serif;letter-spacing:.35em;margin-right:-.35em;color:#ffd23f;animation:rise .7s .6s both}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+@keyframes rise{from{transform:translateY(20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#splash svg,#splash b{animation:none}}
+</style>
+<div id="splash"><svg viewBox="0 0 200 200" role="img" aria-label="BD Games logo">
+<defs><linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient></defs>
+<path d="M100 6l82 47v94l-82 47-82-47V53z" fill="url(#bdg)"/><path d="M100 20l70 40v80l-70 40-70-40V60z" fill="#14123a"/>
+<path fill="#f5f3ff" fill-rule="evenodd" d="M55 70h27c23 0 23 26 5 29 23 3 21 31-5 31H55zM70 82v12h10c8 0 8-12 0-12zM70 106v12h11c9 0 9-12 0-12zM106 70h17c42 0 42 60 0 60h-17zM121 83v34h3c20 0 20-34 0-34z"/>
+<path d="M100 28l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#ffd23f"/>
+<path d="M62 148q38 18 76 0" fill="none" stroke="#3ee6c1" stroke-width="7" stroke-linecap="round"/></svg><b>GAMES</b></div>
 <main>
 <header><span id="score">Score 0</span><span id="level">Level 1</span><button id="snd"aria-label="Sound">🔊</button><span id="lives">♥♥♥</span></header>
 <div id="field"><canvas id="c"></canvas>
@@ -260,4 +275,5 @@ function draw(dt){
 }
 function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;const pad=!(run&&mode==='arrows');if($('pad').hidden!==pad){$('pad').hidden=pad;keys={};size()}if(run)update(dt);engineSound();draw(dt);requestAnimationFrame(loop)}
 size();goHome();if(who&&who.name){pick={...who};if(who.photo)pic.src=who.photo;paint(face,who,pic)}else{who=null;signIn()}requestAnimationFrame(loop);
+const endSplash=()=>{const e=$('splash');if(!e)return;e.classList.add('out');setTimeout(()=>e.remove(),500)};$('splash').onclick=endSplash;setTimeout(endSplash,2800);
 </script>

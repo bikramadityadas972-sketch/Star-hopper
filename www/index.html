@@ -56,16 +56,26 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <style>
 #splash{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0b0a26;color:#f5f3ff;transition:opacity .5s;cursor:pointer}
 #splash.out{opacity:0;pointer-events:none}
-#splash svg{width:min(52vw,200px);animation:pop .9s cubic-bezier(.2,1.5,.4,1) both}
+#splash svg{width:min(96vw,360px);animation:pop .9s cubic-bezier(.2,1.5,.4,1) both}
 #splash b{font:800 2.4rem system-ui,sans-serif;letter-spacing:.35em;margin-right:-.35em;color:#ffd23f;animation:rise .7s .6s both}
 @keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
 @keyframes rise{from{transform:translateY(20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){#splash svg,#splash b{animation:none}}
+#splash svg .rays{transform-origin:100px 100px;animation:spin 14s linear infinite}
+#splash svg .halo{transform-origin:100px 100px;animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{from{opacity:.6;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){#splash svg .rays,#splash svg .halo{animation:none}}
 </style>
-<div id="splash"><svg viewBox="0 0 200 200" role="img" aria-label="BD Games logo">
-<defs><linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient></defs>
-<path d="M100 6l82 47v94l-82 47-82-47V53z" fill="url(#bdg)"/><path d="M100 20l70 40v80l-70 40-70-40V60z" fill="#14123a"/>
-<path fill="#f5f3ff" fill-rule="evenodd" d="M55 70h27c23 0 23 26 5 29 23 3 21 31-5 31H55zM70 82v12h10c8 0 8-12 0-12zM70 106v12h11c9 0 9-12 0-12zM106 70h17c42 0 42 60 0 60h-17zM121 83v34h3c20 0 20-34 0-34z"/>
+<div id="splash"><svg viewBox="-60 -60 320 320" role="img" aria-label="BD Games logo">
+<defs><radialGradient id="bdl"><stop offset="0" stop-color="#fff6cf" stop-opacity="1"/><stop offset=".45" stop-color="#ffb347" stop-opacity=".7"/><stop offset="1" stop-color="#ff5d8f" stop-opacity="0"/></radialGradient>
+<radialGradient id="bdr" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="160"><stop offset=".3" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+<linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".35" stop-color="#ff5d8f"/><stop offset=".65" stop-color="#ff9f1c"/><stop offset="1" stop-color="#ffe27a"/></linearGradient>
+<linearGradient id="bdi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#302a78"/><stop offset="1" stop-color="#0d0b2b"/></linearGradient>
+<linearGradient id="bdt" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#ffffff"/><stop offset="1" stop-color="#aeb6ee"/></linearGradient></defs>
+<path class="rays" d="M100 100L259.8 91.2L259.8 108.8zM100 100L226.4 130.5L224.7 136.8zM100 100L242.8 172.3L234.0 187.5zM100 100L194.2 189.6L189.6 194.2zM100 100L187.5 234.0L172.3 242.8zM100 100L136.8 224.7L130.5 226.4zM100 100L108.8 259.8L91.2 259.8zM100 100L69.5 226.4L63.2 224.7zM100 100L27.7 242.8L12.5 234.0zM100 100L10.4 194.2L5.8 189.6zM100 100L-34.0 187.5L-42.8 172.3zM100 100L-24.7 136.8L-26.4 130.5zM100 100L-59.8 108.8L-59.8 91.2zM100 100L-26.4 69.5L-24.7 63.2zM100 100L-42.8 27.7L-34.0 12.5zM100 100L5.8 10.4L10.4 5.8zM100 100L12.5 -34.0L27.7 -42.8zM100 100L63.2 -24.7L69.5 -26.4zM100 100L91.2 -59.8L108.8 -59.8zM100 100L130.5 -26.4L136.8 -24.7zM100 100L172.3 -42.8L187.5 -34.0zM100 100L189.6 5.8L194.2 10.4zM100 100L234.0 12.5L242.8 27.7zM100 100L224.7 63.2L226.4 69.5z" fill="url(#bdr)"/><circle class="halo" cx="100" cy="100" r="140" fill="url(#bdl)"/>
+<path d="M100 6l82 47v94l-82 47-82-47V53z" fill="url(#bdg)"/><path d="M100 17l72 41.5v83L100 183l-72-41.5v-83z" fill="#fff3c4"/><path d="M100 20l70 40v80l-70 40-70-40V60z" fill="url(#bdi)"/>
+<path fill="url(#bdt)" stroke="#07061a" stroke-width="3" paint-order="stroke" fill-rule="evenodd" d="M55 70h27c23 0 23 26 5 29 23 3 21 31-5 31H55zM70 82v12h10c8 0 8-12 0-12zM70 106v12h11c9 0 9-12 0-12zM106 70h17c42 0 42 60 0 60h-17zM121 83v34h3c20 0 20-34 0-34z"/>
 <path d="M100 28l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#ffd23f"/>
 <path d="M62 148q38 18 76 0" fill="none" stroke="#3ee6c1" stroke-width="7" stroke-linecap="round"/></svg><b>GAMES</b></div>
 <main>

@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -26,3 +26,10 @@ jobs:
           name: star-hopper-test-app
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Put the test app on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Star-Hopper-test.apk
+          gh release delete test --yes --cleanup-tag || true
+          gh release create test Star-Hopper-test.apk --prerelease --target "$GITHUB_SHA" --title "Star Hopper test app" --notes "Test version, not for the Play Store."

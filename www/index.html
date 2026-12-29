@@ -91,7 +91,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <script>
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),W=360;
 let H=560,x=180,tx=180,items=[],score=0,lives=3,level=1,shield=0,safe=0,spawn=0,run=false,last=0,keys={},sound=true,ac,boost=0,timer,next=false,best=0,got=0,saved=1,banner=0;
-const MAX=100,goal=n=>n*10,SKY=['#242066','#0f3d5c','#3d1f5c','#123f3a','#4a1f3d'];
+const MAX=100,goal=n=>n*10;
 try{saved=Math.min(MAX,Math.max(1,+localStorage.getItem('hopperLevel')||1))}catch(e){}
 try{best=+localStorage.getItem('hopperBest')||0}catch(e){}
 const stars=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*900,s:Math.random()*2+.5}));
@@ -232,11 +232,24 @@ function rocket(x,safe,boost,face){
   g.save();g.beginPath();g.arc(x,y-5,11,0,7);g.clip();g.drawImage(face,x-11,y-16,22,22);g.restore();
   g.strokeStyle='#3ee6c1';g.lineWidth=2.5;g.beginPath();g.arc(x,y-5,11,0,7);g.stroke()
 }
+// sky: dawn, day, dusk, night, 30 seconds each, blending smoothly
+const TIMES=[{top:'#3b3270',low:'#e98579',night:.3,orb:'#ffc9a0'},{top:'#1f6fc4',low:'#6fb2e0',night:0,orb:'#fff3a8'},{top:'#4a2360',low:'#d9663a',night:.35,orb:'#ff9a4d'},{top:'#0b0a26',low:'#2b2670',night:1,orb:'#e8e8ff'}],PHASE=30;
+let clock=0;
+const mix=(a,b,t)=>'#'+[1,3,5].map(k=>Math.round(parseInt(a.substr(k,2),16)*(1-t)+parseInt(b.substr(k,2),16)*t).toString(16).padStart(2,'0')).join('');
+function sky(){
+ const pos=clock/PHASE,n=Math.floor(pos)%4,a=TIMES[n],b=TIMES[(n+1)%4],t=Math.max(0,(pos%1-.7)/.3);
+ const fill=g.createLinearGradient(0,0,0,H);fill.addColorStop(0,mix(a.top,b.top,t));fill.addColorStop(1,mix(a.low,b.low,t));g.fillStyle=fill;g.fillRect(0,0,W,H);
+ // sun or moon, faint so it is not mistaken for something to catch
+ const oy=[H*.55,70,H*.55,70][n]*(1-t)+[H*.55,70,H*.55,70][(n+1)%4]*t,col=mix(a.orb,b.orb,t);
+ g.globalAlpha=.55;circle(W-60,oy,26,col);g.globalAlpha=1;
+ if(n===3&&t<.5)circle(W-49,oy-8,22,mix(a.top,a.low,oy/H));
+ return a.night*(1-t)+b.night*t
+}
 function draw(dt){
- const k=c.width/W;g.setTransform(k,0,0,k,0,0);g.fillStyle=SKY[Math.floor((level-1)/10)%SKY.length];g.fillRect(0,0,W,H);
- g.fillStyle='#9d97e8';for(const s of stars){s.y=(s.y+s.s*20*dt)%900;g.fillRect(s.x,s.y,s.s,s.s)}
+ const k=c.width/W;g.setTransform(k,0,0,k,0,0);if(run)clock+=dt;const night=sky();
+ g.globalAlpha=.15+.85*night;g.fillStyle='#ffffff';for(const s of stars){s.y=(s.y+s.s*20*dt)%900;g.fillRect(s.x,s.y,s.s,s.s)}g.globalAlpha=1;
  for(const i of items){
-  if(i.type==='star'){g.fillStyle='#ffd23f';star(i.x,i.y,i.r+2)}
+  if(i.type==='star'){g.fillStyle='#ffd23f';star(i.x,i.y,i.r+2);g.strokeStyle='#5a3b00';g.lineWidth=2;g.stroke()}
   else if(i.type==='bubble'){circle(i.x,i.y,i.r,'#3ee6c166');g.strokeStyle='#3ee6c1';g.lineWidth=3;g.stroke()}
   else if(i.type==='nitro'){g.fillStyle='#c9d1e8';g.fillRect(i.x-4,i.y-18,8,6);g.fillStyle='#2f8cff';g.beginPath();g.roundRect?g.roundRect(i.x-10,i.y-13,20,30,7):g.rect(i.x-10,i.y-13,20,30);g.fill();g.fillStyle='#fff';g.font='700 13px system-ui,sans-serif';g.textAlign='center';g.fillText('N₂',i.x,i.y+7)}
   else{circle(i.x,i.y,i.r,'#c97b63');circle(i.x-i.r*.3,i.y-i.r*.2,i.r*.25,'#8f4f42');circle(i.x+i.r*.35,i.y+i.r*.3,i.r*.18,'#8f4f42')}}
